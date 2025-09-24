@@ -1,0 +1,38 @@
+Old analog accelerometers (like ADXL335/MPU analog breakout) → they have pins Xout, Yout, Zout → these give analog voltage signals for each axis.
+
+You read them using ESP32 ADC pins.
+
+Example connection:
+
+ESP32 Pin	Accelerometer Pin
+3.3V	VCC
+GND	GND
+GPIO34 (ADC1) ->	Xout
+GPIO35 (ADC1) ->	Yout
+GPIO32 (ADC1)->	Zout
+
+//CODE AFTER THE CORRECT PIN SETUP
+// ESP32 + Analog Accelerometer (Xout, Yout, Zout)
+
+#define X_PIN 34   // Connect Xout -> GPIO34 (ADC)
+#define Y_PIN 35   // Connect Yout -> GPIO35 (ADC)
+#define Z_PIN 32   // Connect Zout -> GPIO32 (ADC)
+
+void setup() {
+  Serial.begin(115200);
+}
+
+void loop() {
+  int xVal = analogRead(X_PIN);
+  int yVal = analogRead(Y_PIN);
+  int zVal = analogRead(Z_PIN);
+
+  Serial.print("X: ");
+  Serial.print(xVal);
+  Serial.print("\tY: ");
+  Serial.print(yVal);
+  Serial.print("\tZ: ");
+  Serial.println(zVal);
+
+  delay(500);
+}
